@@ -1,165 +1,150 @@
-# 👨‍💻 João Pedro | Software Developer & AI Enthusiast
-
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=1000&color=36D9FF&center=true&vCenter=true&width=700&lines=Software+Developer;Artificial+Intelligence+Enthusiast;Backend+%26+Software+Engineering;Building+Solutions+Through+Code;Always+Learning.+Always+Evolving." />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:071321,50:0077B5,100:00BFFF&height=180&section=header&text=João%20Pedro&fontSize=48&fontColor=ffffff&fontAlignY=36&desc=I%20find%20the%20root%20cause.%20Then%20I%20prove%20the%20fix.&descSize=16&descAlignY=58" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/ByJoao1">
-    <img src="https://img.shields.io/badge/GitHub-Profile-0D1117?style=for-the-badge&logo=github&logoColor=36D9FF"/>
-  </a>
-  <a href="https://www.linkedin.com/in/joao-pedro-56153b44b">
-    <img src="https://img.shields.io/badge/LinkedIn-Connect-0D1117?style=for-the-badge&logo=linkedin&logoColor=36D9FF"/>
-  </a>
-  <img src="https://img.shields.io/badge/Developer-Junior-0D1117?style=for-the-badge&logo=codersrank&logoColor=36D9FF"/>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=2800&pause=900&color=36D9FF&center=true&vCenter=true&width=720&lines=Software+Developer+shipping+to+production;Elixir+%C2%B7+Phoenix+LiveView+%C2%B7+PostgreSQL;Bug+%E2%86%92+failing+test+%E2%86%92+fix+%E2%86%92+proof;AI-assisted+development%2C+human-owned+code" />
+</p>
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/joao-pedro-56153b44b"><img src="https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"/></a>
+  <a href="mailto:joao.costa@aluno.ifce.edu.br"><img src="https://img.shields.io/badge/Email-Get_in_touch-EA4335?style=for-the-badge&logo=gmail&logoColor=white"/></a>
+  <img src="https://img.shields.io/badge/Fortaleza-Brazil-0D1117?style=for-the-badge&logo=googlemaps&logoColor=36D9FF"/>
+  <img src="https://img.shields.io/badge/Open_to-opportunities-0D1117?style=for-the-badge&logo=rocket&logoColor=36D9FF"/>
 </p>
 
 ---
 
-## 🌌 About Me
+## ⚡ In 20 seconds
 
-Hello! I'm **João Pedro**, a Software Developer and Systems Analysis and Development student at **Universidade de Fortaleza (UNIFOR)**, Brazil.
+I'm a **Software Developer working on a production inventory system** used by supermarkets: a Phoenix web app plus Android and Windows CE handheld collectors that count tens of thousands of products.
 
-I have a technical background in Information Technology from the **Federal Institute of Ceará (IFCE)** and a strong interest in Software Engineering, Artificial Intelligence, Backend Development, and emerging technologies.
+I don't stop at "it works now". I find **why** it broke, reproduce it with a **failing test**, fix the cause, and check the result in a real browser before opening the PR.
 
-I'm passionate about understanding how technology works, solving complex problems, and transforming ideas into practical software solutions.
-
-My experience includes contributing to real-world software projects, debugging existing systems, improving data processing workflows, and working with technologies such as Java, Python, Elixir, Phoenix, PostgreSQL, and Docker.
-
-I'm particularly interested in the intersection of Software Engineering and Artificial Intelligence, exploring how intelligent tools and modern development practices can improve the way software is designed, built, and maintained.
-
-**My philosophy:**
-
-*Learn continuously. Build consistently. Improve relentlessly.*
-
----
-
-## ⚡ Areas of Interest
-
-- 🤖 Artificial Intelligence & Machine Learning
-- ⚙️ Software Engineering & System Architecture
-- 🌐 Full-Stack & Backend Development
-- 🧠 Data Structures & Algorithms
-- 🔌 REST APIs & System Integration
-- 🗄️ Database Design & Management
-- 🚀 Automation & AI-Powered Development
+<table>
+  <tr>
+    <td align="center"><h2>27</h2>pull requests opened<br/><sub>since Nov 2026</sub></td>
+    <td align="center"><h2>24</h2>merged to production<br/><sub>after code review</sub></td>
+    <td align="center"><h2>40k+</h2>products per import<br/><sub>+44k barcodes</sub></td>
+    <td align="center"><h2>🧪</h2>test-first bug fixing<br/><sub>reproduce → fix → prove</sub></td>
+  </tr>
+</table>
 
 ---
 
-## 🛠️ Tech Stack & Tools
+## 🔎 Bug stories (my favorite part of the job)
 
-### Programming Languages
+> Real issues reported by real users, in a private codebase. Each one: **symptom → root cause → fix → proof.**
+
+<details open>
+<summary><b>🪤 "Confirm" opened the "Discard" dialog</b> · Phoenix LiveView · Preline UI</summary>
+<br/>
+
+- **Symptom:** after uploading a 65k-line file, clicking **Confirm import** opened **Discard import**.
+- **Root cause:** when the analysis finished, LiveView inserted the Confirm button **in the same DOM position** as the old Cancel button. Morphdom reused that element, and the UI library's click handler was still bound to the Discard dialog.
+- **Fix:** stable `id`s on both buttons, 5 lines.
+- **Proof:** a headless Chrome script reproduced the bug before the fix (wrong dialog opened) and confirmed it after (right dialog opened).
+</details>
+
+<details>
+<summary><b>🕒 Count times were 3 hours in the future</b> · PostgreSQL · timezones</summary>
+<br/>
+
+- **Symptom:** scans showed 13:00 for products counted at 10:00.
+- **Root cause:** two timestamp sources mixed in one screen. One was stored in local time, the other in true UTC.
+- **Fix:** a single SQL conversion (`AT TIME ZONE 'UTC' AT TIME ZONE 'America/Sao_Paulo'`), reused in the screen, the audit view and the export.
+- **Proof:** tests that pin 10:00 local = 13:00 UTC on every output.
+</details>
+
+<details>
+<summary><b>🔍 A search that found <i>everyone</i></b> · Ecto · SQL</summary>
+<br/>
+
+- **Symptom:** typing the first letter of a user's name to add them to an inventory didn't find them.
+- **Root cause:** the search also matched the full e-mail, and **every** e-mail ends in the same company domain (which contains a "c"). Every user matched, and only the first 15 alphabetically were shown.
+- **Fix:** match name and login (e-mail without the domain), and show prefix matches first.
+- **Proof:** a test with 20 users ahead of the target in alphabetical order. Before the fix the target was missing; after, it comes first.
+</details>
+
+<details>
+<summary><b>📦 "Can't finish a count without products", with products in it</b> · API · data modeling</summary>
+<br/>
+
+- **Symptom:** the Android collector refused to finish a count that had scanned items.
+- **Root cause:** an address code is built from type + module only, so two addresses can share it. The **finish** check looked the address up by store only, while **start** used store + inventory, and it picked the never-counted duplicate, which has 0 products.
+- **Proof:** reproduced through the real API (start → scan → status) in a local environment, then cleaned up.
+</details>
+
+---
+
+## 🛠️ What I've built
+
+| Feature | What it does |
+|---|---|
+| **Hourly productivity report** | One row per user per hour, computed from raw counts (no snapshot table needed). Advanced filters for users and date/time range, plus export to CSV, XLSX and PDF. |
+| **Date + time range filters** | Standardized calendars across the whole app (pt-BR, light/dark theme). Lets you filter work shifts such as "25/11 10:00 → 25/11 18:00". |
+| **Smarter filters** | Accent-insensitive matching (`"gondola"` finds `Gôndola`), multi-value filters, suggestions as you type. |
+| **Dashboard KPI** | Replaced a KPI with "not counted addresses": percentage of the inventory, a last-hour sparkline and a drill-down link. |
+| **Safer routing** | Unknown URLs redirect to the dashboard instead of showing the framework's debug page with the full route list. |
+| **High-volume import** | CSV/XML product import handling **40k+ products and 44k+ barcodes**. |
+
+---
+
+## 🧠 How I work
+
+```text
+1. Reproduce   → a failing test (or a script) shows the bug happening
+2. Understand  → read the code path until the root cause is clear
+3. Fix small   → the smallest change that fixes the cause, not the symptom
+4. Prove it    → tests pass, and I check it in a real browser
+5. Ship clean  → small PR, plain-language description, acceptance criteria, changelog
+```
+
+I use **AI coding assistants (Claude Code)** every day, for exploring code, writing tests and checking my reasoning. **I own every line I ship:** I can explain why each change is there and what would break without it.
+
+---
+
+## 🧰 Stack
+
+**Daily**
 
 <p>
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
-  <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white"/>
   <img src="https://img.shields.io/badge/Elixir-4B275F?style=for-the-badge&logo=elixir&logoColor=white"/>
-</p>
-
-### Backend & Web Development
-
-<p>
-  <img src="https://img.shields.io/badge/Phoenix-FD4F00?style=for-the-badge&logo=phoenixframework&logoColor=white"/>
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white"/>
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white"/>
-  <img src="https://img.shields.io/badge/REST_API-005571?style=for-the-badge&logo=fastapi&logoColor=white"/>
-</p>
-
-### Databases
-
-<p>
+  <img src="https://img.shields.io/badge/Phoenix_LiveView-FD4F00?style=for-the-badge&logo=phoenixframework&logoColor=white"/>
   <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white"/>
-  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white"/>
-</p>
-
-### Development Tools & Infrastructure
-
-<p>
   <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white"/>
-  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white"/>
-  <img src="https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white"/>
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black"/>
+  <img src="https://img.shields.io/badge/Git_&_GitHub-181717?style=for-the-badge&logo=github&logoColor=white"/>
   <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black"/>
 </p>
 
----
+**Also comfortable with**
 
-## 🚀 Featured Projects
-
-### 01. NCI — Inventory Management System
-
-**Technologies:** Elixir · Phoenix · PostgreSQL · Docker
-
-Contribution to an inventory management system designed for supermarkets and other businesses.
-
-- Investigated and fixed issues in product import workflows.
-- Improved CSV and XML data processing.
-- Worked with large datasets containing thousands of products and barcodes.
-- Analyzed existing code and investigated root causes of software defects.
-- Performed testing and validation to improve system reliability.
-
-**Key achievement:** Improved the CSV import process to handle more than 40,000 products and 44,000 barcodes efficiently.
-
-
-
-
----
-
-## 📚 Currently Learning
-
-- Advanced Java and Object-Oriented Programming.
-- Python for Software Development and Artificial Intelligence.
-- Machine Learning fundamentals.
-- REST APIs and Backend Architecture.
-- Data Structures and Algorithms.
-- Software Design Patterns and Clean Code.
-- AI-assisted Software Development.
-
----
-
-## 🎯 Professional Goals
-
-I'm focused on becoming a well-rounded Software Developer, strengthening my foundations in Software Engineering while exploring the possibilities of Artificial Intelligence.
-
-I'm particularly interested in:
-
-- Building scalable and maintainable applications.
-- Developing intelligent software solutions.
-- Understanding complex systems and their architecture.
-- Collaborating with experienced developers.
-- Contributing to meaningful projects and open-source communities.
-
-I believe that continuous learning, collaboration, and curiosity are essential to becoming a better engineer.
-
----
-
-## 🤝 Let's Connect!
-
-I'm always open to connecting with developers, exchanging knowledge, collaborating on projects, and exploring new opportunities in technology.
-
-Whether it's Software Engineering, Artificial Intelligence, or innovative ideas, I'm always interested in learning something new.
-
-<p align="center">
-  <a href="https://www.linkedin.com/in/joao-pedro-56153b44b">
-    <img src="https://img.shields.io/badge/LinkedIn-Let's_Connect-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"/>
-  </a>
-  <a href="mailto:joao.costa@aluno.ifce.edu.br">
-    <img src="https://img.shields.io/badge/Email-Get_in_Touch-EA4335?style=for-the-badge&logo=gmail&logoColor=white"/>
-  </a>
-  <a href="https://github.com/ByJoao1">
-    <img src="https://img.shields.io/badge/GitHub-Follow_My_Work-181717?style=for-the-badge&logo=github&logoColor=white"/>
-  </a>
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white"/>
+  <img src="https://img.shields.io/badge/REST_APIs-005571?style=for-the-badge&logo=swagger&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Claude_Code-D97757?style=for-the-badge&logo=anthropic&logoColor=white"/>
 </p>
 
 ---
 
+## 🎓 Background
+
+- **Systems Analysis and Development** · Universidade de Fortaleza (UNIFOR), in progress
+- **IT Technician** · Federal Institute of Ceará (IFCE)
+
+## 📈 Now learning
+
+Machine Learning fundamentals with Python · software architecture and design patterns · getting better at AI-assisted development
+
+---
+
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:071321,50:0077B5,100:00BFFF&height=120&section=footer"/>
+  <b>Have a bug nobody can explain? I'd love to hear about it.</b><br/>
+  <a href="https://www.linkedin.com/in/joao-pedro-56153b44b">LinkedIn</a> · <a href="mailto:joao.costa@aluno.ifce.edu.br">Email</a>
 </p>
 
 <p align="center">
-  <b>CODE. INNOVATE. EVOLVE.</b>
-  <br/>
-  <i>Think Beyond Limits. Build Beyond Expectations.</i>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:071321,50:0077B5,100:00BFFF&height=110&section=footer"/>
 </p>
