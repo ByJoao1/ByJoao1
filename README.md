@@ -7,8 +7,8 @@
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/joao-pedro-56153b44b"><img src="https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"/></a>
-  <a href="mailto:joao.costa@aluno.ifce.edu.br"><img src="https://img.shields.io/badge/Email-Get_in_touch-EA4335?style=for-the-badge&logo=gmail&logoColor=white"/></a>
+  <a href="https://www.linkedin.com/in/joão-pedro-56153b44b"><img src="https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"/></a>
+  <a href="mailto:jpdacosta00@gmail.com"><img src="https://img.shields.io/badge/Email-Get_in_touch-EA4335?style=for-the-badge&logo=gmail&logoColor=white"/></a>
   <img src="https://img.shields.io/badge/Fortaleza-Brazil-0D1117?style=for-the-badge&logo=googlemaps&logoColor=36D9FF"/>
   <img src="https://img.shields.io/badge/Open_to-opportunities-0D1117?style=for-the-badge&logo=rocket&logoColor=36D9FF"/>
 </p>
@@ -142,7 +142,7 @@ Machine Learning fundamentals with Python · software architecture and design pa
 
 <p align="center">
   <b>Have a bug nobody can explain? I'd love to hear about it.</b><br/>
-  <a href="https://www.linkedin.com/in/joao-pedro-56153b44b">LinkedIn</a> · <a href="mailto:joao.costa@aluno.ifce.edu.br">Email</a>
+  <a href="https://www.linkedin.com/in/joão-pedro-56153b44b">LinkedIn</a> · <a href="mailto:jpdacosta00@gmail.com">Email</a>
 </p>
 
 <p align="center">
